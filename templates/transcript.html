@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Transcript — {{ t.student.name }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h2>Official Transcript</h2>
+  <p><strong>{{ t.student.name }}</strong> ({{ t.student.roll }})<br>
+  {{ t.student.program }} &middot; Semester {{ t.student.semester }}</p>
+  <div class="stats">
+    <div class="stat"><div class="label">GPA</div><div class="value">{{ t.gpa if t.gpa is not none else '&ndash;' }}</div></div>
+    <div class="stat"><div class="label">Credits</div><div class="value">{{ t.credits }}</div></div>
+    <div class="stat"><div class="label">Failed subjects</div><div class="value {{ 'red' if t.failed else '' }}">{{ t.failed }}</div></div>
+  </div>
+  <p><span class="badge {{ 'green' if t.gpa is not none and t.gpa >= 3.5 else 'indigo' if t.gpa is not none and t.gpa >= 2.0 else 'red' }}">{{ t.standing }}</span></p>
+  {% if t.rows %}
+  <table>
+    <thead><tr><th>Subject</th><th>Credits</th><th>Marks</th><th>%</th><th>Grade</th><th>Points</th><th>Action</th></tr></thead>
+    <tbody>
+      {% for row in t.rows %}
+      <tr>
+        <td><strong>{{ row.subject.code }}</strong> {{ row.subject.title }}</td>
+        <td class="num">{{ row.subject.credits }}</td>
+        <td class="num">{{ row.obtained }}/{{ row.total }}</td>
+        <td class="num">{{ row.percentage }}%</td>
+        <td><span class="badge {{ 'green' if row.grade in ['A', 'A-'] else 'red' if row.grade == 'F' else 'indigo' }}">{{ row.grade }}</span></td>
+        <td class="num">{{ row.points }}</td>
+        <td><form class="inline" method="post" action="{{ url_for('delete_marks', mark_id=row.mark_id) }}"><button class="btn small danger" type="submit" data-confirm="Delete these marks?">Delete</button></form></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty">No marks recorded yet for this student.</p>
+  {% endif %}
+  <div class="btn-row"><a class="btn secondary" href="{{ url_for('index') }}">Back to portal</a></div>
+</div>
+{% endblock %}

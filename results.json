@@ -1,0 +1,106 @@
+{
+  "students": [
+    {
+      "id": 1,
+      "name": "Arslan Nasir",
+      "roll": "FA23-BSE-020",
+      "program": "BS Software Engineering",
+      "semester": 7
+    },
+    {
+      "id": 2,
+      "name": "Ayesha Khan",
+      "roll": "FA23-BSE-021",
+      "program": "BS Software Engineering",
+      "semester": 7
+    },
+    {
+      "id": 3,
+      "name": "Bilal Ahmed",
+      "roll": "FA23-BSE-022",
+      "program": "BS Software Engineering",
+      "semester": 7
+    }
+  ],
+  "subjects": [
+    {
+      "id": 1,
+      "code": "CSC337",
+      "title": "Advanced Web Technologies",
+      "credits": 3,
+      "semester": 7
+    },
+    {
+      "id": 2,
+      "code": "CSC334",
+      "title": "Parallel & Distributed Computing",
+      "credits": 3,
+      "semester": 7
+    },
+    {
+      "id": 3,
+      "code": "CSC335",
+      "title": "Operating Systems",
+      "credits": 3,
+      "semester": 7
+    },
+    {
+      "id": 4,
+      "code": "HUM121",
+      "title": "Communication Skills",
+      "credits": 2,
+      "semester": 7
+    }
+  ],
+  "marks": [
+    {
+      "id": 1,
+      "student_id": 1,
+      "subject_id": 1,
+      "obtained": 88,
+      "total": 100
+    },
+    {
+      "id": 2,
+      "student_id": 1,
+      "subject_id": 2,
+      "obtained": 76,
+      "total": 100
+    },
+    {
+      "id": 3,
+      "student_id": 1,
+      "subject_id": 3,
+      "obtained": 82,
+      "total": 100
+    },
+    {
+      "id": 4,
+      "student_id": 1,
+      "subject_id": 4,
+      "obtained": 91,
+      "total": 100
+    },
+    {
+      "id": 5,
+      "student_id": 2,
+      "subject_id": 1,
+      "obtained": 72,
+      "total": 100
+    },
+    {
+      "id": 6,
+      "student_id": 2,
+      "subject_id": 2,
+      "obtained": 68,
+      "total": 100
+    },
+    {
+      "id": 7,
+      "student_id": 3,
+      "subject_id": 1,
+      "obtained": 45,
+      "total": 100
+    }
+  ]
+}

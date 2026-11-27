@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="stats">
+  <div class="stat"><div class="label">Students</div><div class="value">{{ stats.students }}</div></div>
+  <div class="stat"><div class="label">Subjects</div><div class="value">{{ stats.subjects }}</div></div>
+  <div class="stat"><div class="label">Marks records</div><div class="value">{{ stats.marks }}</div></div>
+</div>
+
+<div class="card">
+  <h2>Look up a transcript</h2>
+  <form method="post" action="{{ url_for('transcript_by_roll') }}">
+    <div class="form-row">
+      <div class="field"><label for="roll">Roll number</label><input type="text" id="roll" name="roll" placeholder="FA23-BSE-020" required></div>
+    </div>
+    <button class="btn" type="submit">View transcript</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Add a student</h2>
+  <form method="post" action="{{ url_for('add_student') }}">
+    <div class="form-row">
+      <div class="field"><label for="sname">Name</label><input type="text" id="sname" name="name" required></div>
+      <div class="field"><label for="sroll">Roll number</label><input type="text" id="sroll" name="roll" required></div>
+      <div class="field"><label for="sprog">Program</label><input type="text" id="sprog" name="program" placeholder="BS Software Engineering" required></div>
+      <div class="field"><label for="ssem">Semester</label><input type="number" id="ssem" name="semester" min="1" max="12" value="1"></div>
+    </div>
+    <button class="btn" type="submit">Add student</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Add a subject</h2>
+  <form method="post" action="{{ url_for('add_subject') }}">
+    <div class="form-row">
+      <div class="field"><label for="subcode">Code</label><input type="text" id="subcode" name="code" placeholder="CSC337" required></div>
+      <div class="field"><label for="subtitle">Title</label><input type="text" id="subtitle" name="title" required></div>
+      <div class="field"><label for="subcredits">Credits</label><input type="number" id="subcredits" name="credits" min="1" max="6" value="3"></div>
+      <div class="field"><label for="subsem">Semester</label><input type="number" id="subsem" name="semester" min="1" max="12" value="1"></div>
+    </div>
+    <button class="btn" type="submit">Add subject</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Record marks</h2>
+  <form method="post" action="{{ url_for('add_marks') }}">
+    <div class="form-row">
+      <div class="field"><label for="mstudent">Student</label><select id="mstudent" name="student_id">{% for s in students %}<option value="{{ s.id }}">{{ s.name }} ({{ s.roll }})</option>{% endfor %}</select></div>
+      <div class="field"><label for="msubject">Subject</label><select id="msubject" name="subject_id">{% for s in subjects %}<option value="{{ s.id }}">{{ s.code }} — {{ s.title }}</option>{% endfor %}</select></div>
+      <div class="field"><label for="mobtained">Obtained marks</label><input type="number" id="mobtained" name="obtained" step="0.5" min="0" required></div>
+      <div class="field"><label for="mtotal">Total marks</label><input type="number" id="mtotal" name="total" step="0.5" min="1" value="100"></div>
+    </div>
+    <button class="btn" type="submit">Record marks</button>
+  </form>
+  <p class="help">Recording marks for a student/subject that already has marks updates it.</p>
+</div>
+
+<div class="card">
+  <h2>Students &amp; transcripts</h2>
+  {% if students %}
+  <table>
+    <thead><tr><th>Student</th><th>Program</th><th>Semester</th><th>Action</th></tr></thead>
+    <tbody>
+      {% for s in students %}
+      <tr><td><strong>{{ s.name }}</strong><br><span class="help">{{ s.roll }}</span></td><td>{{ s.program }}</td><td class="num">{{ s.semester }}</td><td><a class="btn small" href="{{ url_for('transcript', student_id=s.id) }}">View transcript</a></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty">No students yet.</p>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h2>Class ranking (by GPA)</h2>
+  {% if ranking %}
+  <table>
+    <thead><tr><th>Rank</th><th>Student</th><th>GPA</th><th>Credits</th></tr></thead>
+    <tbody>
+      {% for r in ranking %}
+      <tr><td class="num">{{ loop.index }}</td><td><strong>{{ r.student.name }}</strong><br><span class="help">{{ r.student.roll }}</span></td><td class="num"><span class="badge {{ 'green' if r.gpa >= 3.5 else 'indigo' }}">{{ r.gpa }}</span></td><td class="num">{{ r.credits }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty">No students with marks yet.</p>
+  {% endif %}
+</div>
+{% endblock %}
